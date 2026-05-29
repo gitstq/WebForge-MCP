@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webforge-mcp"
+version = "0.1.0"
+description = "轻量级终端网站智能MCP Server生成引擎"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "WebForge-MCP Contributors"},
+]
+keywords = ["mcp", "model-context-protocol", "web", "generator", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Code Generators",
+    "Environment :: Console",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+rich = ["rich>=13.0.0"]
+requests = ["requests>=2.28.0"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "rich>=13.0.0",
+    "requests>=2.28.0",
+]
+
+[project.scripts]
+webforge-mcp = "webforge_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/webforge-mcp/webforge-mcp"
+Repository = "https://github.com/webforge-mcp/webforge-mcp"
+Issues = "https://github.com/webforge-mcp/webforge-mcp/issues"
+
+[tool.setuptools.packages.find]
+include = ["webforge_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["webforge_mcp"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

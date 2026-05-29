@@ -1,0 +1,8 @@
+# WebForge-MCP 核心依赖（无外部依赖）
+# 核心功能仅使用Python标准库，以下为可选依赖
+
+# TUI美化（可选）
+rich>=13.0.0
+
+# HTTP请求增强（可选，核心使用urllib）
+requests>=2.28.0
